@@ -80,5 +80,8 @@ use_janrain(auth, filename='private/janrain.key')
 ## >>> for row in rows: print row.id, row.myfield
 #########################################################################
 
+db.define_table('project', Field('project_name', 'string', requires=IS_NOT_EMPTY()),
+                           Field('project_archive', 'upload', requires=IS_NOT_EMPTY()))
+
 ## after defining tables, uncomment below to enable auditing
 # auth.enable_record_versioning(db)

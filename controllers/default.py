@@ -21,6 +21,18 @@ def index():
     response.flash = T("Welcome to web2py!")
     return dict(message=T('Hello World'))
 
+def upload_project():
+    form = SQLFORM(db.project)
+    if form.process().accepted:
+       response.flash = 'form accepted'
+    elif form.errors:
+       response.flash = 'form has errors'
+    else:
+       response.flash = 'please fill out the form'
+    return dict(form=form)
+
+def projects():
+    pass
 
 def user():
     """

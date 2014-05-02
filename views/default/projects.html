@@ -1,0 +1,13 @@
+{{left_sidebar_enabled,right_sidebar_enabled=False,('message' in globals())}}
+{{extend 'layout.html'}}
+
+Welcome dude!
+
+{{block right_sidebar}}
+<h6>{{=T("Here's some stuff you can do:")}}</h6>
+<ul>
+  <li>upload test project</li>
+  <li>view existing projects</li>
+  <li>some other crap</li>
+</ul>
+{{end}}
