@@ -1,7 +1,13 @@
 {{left_sidebar_enabled,right_sidebar_enabled=False,('message' in globals())}}
 {{extend 'layout.html'}}
 
-Welcome dude!
+<table>
+{{for project in projects:}}
+<tr>
+	<td>{{=A(project.project_name, _href=URL('upload_project',args=[project.id]))}}</td>
+</tr>
+{{pass}}
+</table>
 
 {{block right_sidebar}}
 <h6>{{=T("Here's some stuff you can do:")}}</h6>

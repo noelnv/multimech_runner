@@ -22,7 +22,12 @@ def index():
     return dict(message=T('Hello World'))
 
 def upload_project():
-    form = SQLFORM(db.project)
+    if request.args:
+        project = db.project(request.args(0)) or redirect(URL('error'))
+        form = SQLFORM(db.project, project, deletable=True, upload=URL('download'))
+    else:
+        form = SQLFORM(db.project)
+
     if form.process().accepted:
        response.flash = 'form accepted'
     elif form.errors:
@@ -32,7 +37,8 @@ def upload_project():
     return dict(form=form)
 
 def projects():
-    pass
+    projects = db(db.project.id > 0).select()
+    return dict(projects=projects)
 
 def user():
     """
